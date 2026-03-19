@@ -1,0 +1,64 @@
+# ============================================
+# 一問一答PDF生成 設定ファイル
+# ============================================
+
+# --- ページ設定 ---
+page:
+  size: A4            # 用紙サイズ: A4, B5, Letter
+  orientation: portrait  # portrait(縦) / landscape(横)
+  margin:
+    top: 10
+    bottom: 10
+    left: 10
+    right: 10
+
+# --- フォント設定 ---
+font:
+  directory: font      # フォントファイルの格納ディレクトリ
+  # フォントファイル名を指定（font/ 内のファイル名）
+  # 未指定の場合、font/ 内の最初の .ttf / .otf ファイルを自動検出
+  file: ""
+
+# --- タイトル設定 ---
+title:
+  show: true           # タイトルを表示するか
+  text: ""             # 空欄の場合、CSVファイル名をタイトルとして使用
+  font_size: 20
+  problem_suffix: "【問題】"
+  solution_suffix: "【解答】"
+
+# --- 問題番号設定 ---
+numbering:
+  show: true           # 問題番号を表示するか
+  format: "{n}"         # {n} が番号に置換される。例: "Q{n}.", "問{n}", "{n})"
+  start: 1             # 開始番号
+
+# --- ページ番号設定 ---
+page_number:
+  show: true           # ページ番号を表示するか
+  format: "- {n} -"    # {n} がページ番号に置換される
+
+# --- 本文設定 ---
+body:
+  font_size: 12
+  line_height: 1.6     # 行の高さの倍率
+  term_font_size: 12   # 用語（問題側）のフォントサイズ
+  desc_font_size: 11   # 説明（解答側）のフォントサイズ
+  answer_space: 8     # 問題PDFの回答欄の高さ (mm)
+
+# --- 表設定 ---
+table:
+  answer_col_ratio: 0.22  # 解答列の幅の割合 (0.0〜1.0)
+  num_col_width: 12      # 番号列の幅 (mm)
+  row_min_height: 8     # 各行の最小高さ (mm)
+
+# --- CSV設定 ---
+csv:
+  encoding: utf-8      # CSVファイルのエンコーディング (utf-8, shift_jis, cp932 等)
+  delimiter: ","       # 区切り文字
+  has_header: false    # 1行目をヘッダーとして無視するか
+
+# --- 出力設定 ---
+output:
+  problem_dir: output/problem
+  solution_dir: output/solution
