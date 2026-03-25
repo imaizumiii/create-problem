@@ -19,8 +19,9 @@ CSV ファイルから、一問一答形式の問題 PDF と解答 PDF を自動
 
 ## 動作環境
 
-- Python 3.x
-- Windows 想定
+- Python 3.9 以上（推奨: 3.10 以上）
+- OS: Windows / macOS
+- 文字コードは UTF-8 の CSV を推奨
 
 ## 依存ライブラリ
 
@@ -85,7 +86,29 @@ RAM,Random Access Memoryの略。データの読み書きが可能な揮発性�
 
 ## 使い方
 
-### 1. フォントを用意する
+### 1. Python 仮想環境を作成して有効化する（推奨）
+
+プロジェクトルート（`README.md` と同じ階層）で実行してください。
+
+Windows（PowerShell）:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+macOS（zsh / bash）:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+```
+
+> 仮想環境を使わない場合は、環境に応じて `pip` / `pip3` で `requirements.txt` をインストールしてください。
+
+### 2. フォントを用意する
 
 `config.yaml` の `font.directory` で指定したフォルダに `.ttf` または `.otf` フォントを配置します。
 
@@ -94,16 +117,22 @@ RAM,Random Access Memoryの略。データの読み書きが可能な揮発性�
 - `font.file` を空欄にすると、`font/` 内の最初のフォントファイルを自動検出します
 - `font.file` を指定すると、そのファイル名を優先して使用します
 
-### 2. CSV を配置する
+### 3. CSV を配置する
 
 処理したい CSV を `input/` に置きます。
 
-### 3. スクリプトを実行する
+### 4. スクリプトを実行する
 
 `input/` 内のすべての CSV を処理:
 
 ```bash
 python main.py
+```
+
+macOS で `python` が使えない場合:
+
+```bash
+python3 main.py
 ```
 
 特定の CSV だけを処理:
@@ -123,6 +152,8 @@ python main.py sample.csv
 ```bash
 python main.py sample web_history
 ```
+
+macOS で `python3` を使う場合は、上記コマンドの `python` を `python3` に置き換えてください。
 
 ## 設定ファイル
 
